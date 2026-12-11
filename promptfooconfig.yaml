@@ -1,0 +1,11 @@
+description: Local prompt contract smoke test; provider calls are opt-in.
+prompts:
+  - file://prompts/support_summary.txt
+providers:
+  - echo
+tests:
+  - vars:
+      ticket: "Synthetic request: the fictional account holder needs a reset link."
+    assert:
+      - type: contains
+        value: summary
